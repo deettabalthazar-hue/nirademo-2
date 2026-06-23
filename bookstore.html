@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageTurner Books — Your Independent Bookstore</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg:        #FDFAF5;
+      --surface:   #FFFFFF;
+      --border:    #E8E0D5;
+      --text:      #1A1208;
+      --muted:     #6B5E4E;
+      --accent:    #C25B2A;
+      --accent-dk: #9E4520;
+      --gold:      #D4A017;
+      --green:     #2D7A4F;
+      --navy:      #1C3557;
+      --shadow:    0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 16px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--navy); }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 480px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      border: none;
+      outline: none;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .search-bar button {
+      background: var(--accent);
+      border: none;
+      padding: 10px 18px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+
+    .search-bar button:hover { background: var(--accent-dk); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-actions a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: color 0.2s;
+    }
+
+    .header-actions a:hover { color: var(--accent); }
+
+    .header-actions .icon { font-size: 20px; }
+
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -6px;
+      right: -6px;
+    }
+
+    .cart-wrap { position: relative; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+    }
+
+    nav a {
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1C3557 0%, #2B4F7A 60%, #C25B2A 100%);
+      color: #fff;
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-content { position: relative; max-width: 640px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      opacity: 0.85;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dk); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.6); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── SECTION ── */
+    section { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+    }
+
+    .section-header a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .section-header a:hover { text-decoration: underline; }
+
+    /* ── CATEGORIES ── */
+    .categories { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .categories > * { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .cat-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+
+    .cat-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(194,91,42,0.12);
+      transform: translateY(-2px);
+    }
+
+    .cat-icon { font-size: 32px; margin-bottom: 8px; }
+    .cat-name { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    /* ── BOOK GRID ── */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 24px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .book-card:hover {
+      box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+      transform: translateY(-3px);
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-new { background: var(--green); color: #fff; }
+    .badge-sale { background: var(--accent); color: #fff; }
+    .badge-bestseller { background: var(--gold); color: #fff; }
+
+    .book-info { padding: 14px; }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .book-author { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .stars { color: var(--gold); font-size: 12px; margin-bottom: 8px; }
+    .stars span { color: var(--muted); font-size: 11px; margin-left: 4px; }
+
+    .book-price {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .price { font-size: 17px; font-weight: 700; color: var(--accent); }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+
+    .btn-cart {
+      width: 100%;
+      padding: 9px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-cart:hover { background: var(--accent); }
+
+    /* ── BANNER ── */
+    .banner-strip {
+      background: linear-gradient(90deg, var(--navy), #2B4F7A);
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .banner-strip h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .banner-strip p { opacity: 0.8; font-size: 15px; }
+
+    /* ── FEATURES ── */
+    .features-bg { background: var(--surface); border-top: 1px solid var(--border); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 24px;
+    }
+
+    .feature-icon { font-size: 36px; margin-bottom: 14px; }
+    .feature h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .feature p { font-size: 13.5px; color: var(--muted); }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: linear-gradient(135deg, #FEF3E8, #FDE8D4);
+      border: 1.5px solid #F0C9A0;
+      border-radius: 16px;
+      padding: 52px 48px;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p { color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      padding: 13px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      width: 300px;
+      max-width: 100%;
+      outline: none;
+      background: #fff;
+    }
+
+    .newsletter-form input:focus { border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 24px 32px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo { color: #fff; font-size: 22px; margin-bottom: 14px; }
+    .footer-brand p { font-size: 13.5px; line-height: 1.7; margin-bottom: 20px; }
+
+    .social-links { display: flex; gap: 12px; }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .social-btn:hover { background: var(--accent); }
+
+    .footer-col h5 {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 13.5px; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .pay-icons { display: flex; gap: 8px; }
+    .pay-icon {
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .header-inner { flex-wrap: wrap; gap: 16px; }
+      .search-bar { order: 3; max-width: 100%; flex: 0 0 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav a { padding: 12px 12px; font-size: 13px; }
+      .banner-strip { flex-direction: column; text-align: center; }
+      .newsletter { padding: 40px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 56px 20px; }
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.3s, opacity 0.3s;
+      z-index: 999;
+    }
+
+    #toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">Free shipping on orders over $35 &nbsp;|&nbsp; Use code <strong>READER10</strong> for 10% off your first order</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">Page<span>Turner</span> 📚</div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search books, authors, ISBN…" id="searchInput" />
+      <button onclick="handleSearch()">🔍</button>
+    </div>
+
+    <div class="header-actions">
+      <a href="#">
+        <span class="icon">👤</span>
+        <span>Account</span>
+      </a>
+      <a href="#">
+        <span class="icon">♡</span>
+        <span>Wishlist</span>
+      </a>
+      <a href="#" class="cart-wrap">
+        <span class="icon">🛒</span>
+        <span>Cart</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="active">Home</a>
+    <a href="#">New Arrivals</a>
+    <a href="#">Bestsellers</a>
+    <a href="#">Fiction</a>
+    <a href="#">Non-Fiction</a>
+    <a href="#">Children's</a>
+    <a href="#">Deals</a>
+    <a href="#">Events</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📖 Spring Reading Sale</div>
+    <h1>Discover Your Next Favourite Book</h1>
+    <p>Thousands of titles from independent authors to bestselling classics — curated with love by our booksellers.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#">Shop Bestsellers</a>
+      <a class="btn btn-outline" href="#">Browse All Books</a>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div>
+    <div class="section-header"><h2>Shop by Genre</h2></div>
+    <div class="cat-grid">
+      <div class="cat-card"><div class="cat-icon">🔮</div><div class="cat-name">Fantasy</div></div>
+      <div class="cat-card"><div class="cat-icon">🔬</div><div class="cat-name">Sci-Fi</div></div>
+      <div class="cat-card"><div class="cat-icon">❤️</div><div class="cat-name">Romance</div></div>
+      <div class="cat-card"><div class="cat-icon">🔪</div><div class="cat-name">Mystery</div></div>
+      <div class="cat-card"><div class="cat-icon">📜</div><div class="cat-name">History</div></div>
+      <div class="cat-card"><div class="cat-icon">🧠</div><div class="cat-name">Self-Help</div></div>
+      <div class="cat-card"><div class="cat-icon">👶</div><div class="cat-name">Children's</div></div>
+      <div class="cat-card"><div class="cat-icon">🍳</div><div class="cat-name">Cookbooks</div></div>
+      <div class="cat-card"><div class="cat-icon">💼</div><div class="cat-name">Business</div></div>
+      <div class="cat-card"><div class="cat-icon">🎭</div><div class="cat-name">Biography</div></div>
+      <div class="cat-card"><div class="cat-icon">🌿</div><div class="cat-name">Nature</div></div>
+      <div class="cat-card"><div class="cat-icon">🎨</div><div class="cat-name">Art & Design</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BESTSELLERS -->
+<section id="bestsellers">
+  <div class="section-header">
+    <h2>⭐ Bestsellers</h2>
+    <a href="#">View all →</a>
+  </div>
+  <div class="book-grid" id="bookGrid"></div>
+</section>
+
+<!-- PROMO BANNER -->
+<section>
+  <div class="banner-strip">
+    <div>
+      <h3>Join the PageTurner Book Club</h3>
+      <p>Get one curated book per month, exclusive author interviews, and 20% off all purchases.</p>
+    </div>
+    <a class="btn btn-primary" href="#">Join for $12/month →</a>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section>
+  <div class="section-header">
+    <h2>🆕 New Arrivals</h2>
+    <a href="#">View all →</a>
+  </div>
+  <div class="book-grid" id="newArrivalsGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-bg">
+  <section>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h4>Free Shipping Over $35</h4>
+        <p>Fast, reliable delivery on all qualifying orders across the US.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">↩️</div>
+        <h4>Easy Returns</h4>
+        <p>Not happy? Return any book within 30 days, no questions asked.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏪</div>
+        <h4>Support Indie Stores</h4>
+        <p>Every purchase supports independent authors and local booksellers.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎁</div>
+        <h4>Gift Wrapping</h4>
+        <p>Complimentary gift wrapping and personalised message cards available.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- NEWSLETTER -->
+<section>
+  <div class="newsletter">
+    <h2>Never Miss a Great Read</h2>
+    <p>Subscribe for weekly recommendations, author spotlights, and exclusive deals.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address…" />
+      <button class="btn btn-primary" onclick="handleSubscribe(this)">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">PageTurner 📚</div>
+      <p>Your independent bookstore since 2005. We believe every book has the power to change a life — including yours.</p>
+      <div class="social-links">
+        <button class="social-btn">𝕏</button>
+        <button class="social-btn">f</button>
+        <button class="social-btn">in</button>
+        <button class="social-btn">▶</button>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Bestsellers</a></li>
+        <li><a href="#">Sale Books</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Book Sets</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Returns & Refunds</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 PageTurner Books. All rights reserved.</span>
+    <div class="pay-icons">
+      <span class="pay-icon">VISA</span>
+      <span class="pay-icon">MC</span>
+      <span class="pay-icon">AMEX</span>
+      <span class="pay-icon">PayPal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✓ Added to cart!</div>
+
+<script>
+  // ── Data ──
+  const BOOKS = [
+    { title: "The Midnight Library", author: "Matt Haig",          price: 16.99, oldPrice: 22.99, rating: 4.7, reviews: 8432, cover: "#4A7C9E", emoji: "🌌", badge: "bestseller" },
+    { title: "Lessons in Chemistry",  author: "Bonnie Garmus",      price: 17.99, oldPrice: null,  rating: 4.8, reviews: 6201, cover: "#7E6B9A", emoji: "⚗️",  badge: "bestseller" },
+    { title: "Tomorrow, and Tomorrow", author: "Gabrielle Zevin",   price: 15.99, oldPrice: 19.99, rating: 4.6, reviews: 3890, cover: "#4E8C72", emoji: "🎮",  badge: "sale"       },
+    { title: "Fourth Wing",           author: "Rebecca Yarros",     price: 18.99, oldPrice: null,  rating: 4.9, reviews: 12405,cover: "#8B3A3A", emoji: "🐉",  badge: "bestseller" },
+    { title: "The Women",             author: "Kristin Hannah",     price: 14.99, oldPrice: 18.99, rating: 4.8, reviews: 9102, cover: "#6B8E6B", emoji: "🌺",  badge: "sale"       },
+    { title: "James",                 author: "Percival Everett",   price: 19.99, oldPrice: null,  rating: 4.7, reviews: 2340, cover: "#7B6B4E", emoji: "📜",  badge: "new"        },
+  ];
+
+  const NEW_ARRIVALS = [
+    { title: "The God of the Woods", author: "Liz Moore",          price: 18.99, oldPrice: null,  rating: 4.5, reviews: 1203, cover: "#3D6B5E", emoji: "🌲",  badge: "new" },
+    { title: "All Fours",            author: "Miranda July",        price: 17.99, oldPrice: null,  rating: 4.3, reviews: 876,  cover: "#8B6F8B", emoji: "🦢",  badge: "new" },
+    { title: "The Life Impossible",  author: "Matt Haig",           price: 16.99, oldPrice: 21.99, rating: 4.6, reviews: 2104, cover: "#4A6B8E", emoji: "✨",  badge: "new" },
+    { title: "Intermezzo",           author: "Sally Rooney",        price: 17.99, oldPrice: null,  rating: 4.4, reviews: 3456, cover: "#7A4E4E", emoji: "🎵",  badge: "new" },
+    { title: "Orbital",              author: "Samantha Harvey",     price: 14.99, oldPrice: null,  rating: 4.7, reviews: 1890, cover: "#3A5A7A", emoji: "🛸",  badge: "new" },
+    { title: "The Familiar",         author: "Leigh Bardugo",       price: 19.99, oldPrice: null,  rating: 4.8, reviews: 4230, cover: "#5C3A5C", emoji: "🦎",  badge: "new" },
+  ];
+
+  // ── Render ──
+  let cartCount = 0;
+
+  function stars(rating) {
+    const full  = Math.floor(rating);
+    const half  = rating % 1 >= 0.5 ? 1 : 0;
+    const empty = 5 - full - half;
+    return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+  }
+
+  function badgeHTML(b) {
+    if (!b) return '';
+    const cls = { new: 'badge-new', sale: 'badge-sale', bestseller: 'badge-bestseller' }[b] || '';
+    const lbl = { new: 'New', sale: 'Sale', bestseller: 'Bestseller' }[b] || b;
+    return `<span class="badge ${cls}">${lbl}</span>`;
+  }
+
+  function renderBook(book) {
+    const sale = book.oldPrice ? `<span class="price-old">$${book.oldPrice.toFixed(2)}</span>` : '';
+    return `
+      <div class="book-card">
+        <div class="book-cover" style="background:${book.cover}">
+          <span>${book.emoji}</span>
+          ${badgeHTML(book.badge)}
+        </div>
+        <div class="book-info">
+          <div class="book-title">${book.title}</div>
+          <div class="book-author">${book.author}</div>
+          <div class="stars">${stars(book.rating)}<span>(${book.reviews.toLocaleString()})</span></div>
+          <div class="book-price">
+            <span class="price">$${book.price.toFixed(2)}</span>
+            ${sale}
+          </div>
+          <button class="btn-cart" onclick="addToCart('${book.title.replace(/'/g,"\\'")}')">Add to Cart</button>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('bookGrid').innerHTML        = BOOKS.map(renderBook).join('');
+  document.getElementById('newArrivalsGrid').innerHTML = NEW_ARRIVALS.map(renderBook).join('');
+
+  // ── Cart ──
+  function addToCart(title) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showToast(`✓ "${title}" added to cart`);
+  }
+
+  // ── Toast ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ── Search ──
+  function handleSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) showToast(`🔍 Searching for "${q}"…`);
+  }
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleSearch();
+  });
+
+  // ── Newsletter ──
+  function handleSubscribe(btn) {
+    const input = btn.previousElementSibling;
+    if (!input.value.includes('@')) { showToast('Please enter a valid email.'); return; }
+    showToast('🎉 Thanks for subscribing!');
+    input.value = '';
+  }
+</script>
+</body>
+</html>
